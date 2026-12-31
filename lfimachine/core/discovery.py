@@ -2,7 +2,7 @@
 Parameter discovery.
 
 When you point the tool at a bare URL, the interesting injection point is often
-not in the URL you have — it's a parameter the app uses elsewhere. This module
+not in the URL you have - it's a parameter the app uses elsewhere. This module
 mines candidate parameters from:
 
 * the query string of the target URL,

@@ -7,7 +7,7 @@ caching behaves, and which security controls are (not) present. This module
 turns raw headers into:
 
 * human-readable **insights** (surfaced as informational findings), and
-* **adaptation signals** the engine acts on automatically — e.g. enabling
+* **adaptation signals** the engine acts on automatically - e.g. enabling
   tougher encoders and IP-spoofing request headers when a WAF is detected.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Tuple
 
 # name -> (is_cdn, [conditions]). A condition is (header_regex, value_regex|None);
 # the product is flagged if ANY of its conditions matches a response header. A
-# value_regex of None means "this header being present is enough" — only used for
+# value_regex of None means "this header being present is enough" - only used for
 # vendor-specific headers that never appear otherwise (e.g. cf-ray).
 _WAF_SIGNATURES: List[Tuple[str, bool, List[Tuple[str, Optional[str]]]]] = [
     ("Cloudflare", True, [(r"^cf-ray$", None), (r"^cf-cache-status$", None),
@@ -60,7 +60,7 @@ IP_SPOOF_HEADERS = [
     "CF-Connecting-IP",
 ]
 
-# Headers some apps use to override the routed path/resource — candidate
+# Headers some apps use to override the routed path/resource - candidate
 # injection points for path-based inclusion.
 PATH_OVERRIDE_HEADERS = [
     "X-Original-URL",
@@ -130,10 +130,10 @@ def analyze(headers: Dict[str, str]) -> HeaderInsights:
 
     if ins.waf:
         ins.notes.append(
-            f"{ins.waf} detected — enabling tougher encoders and source-IP "
+            f"{ins.waf} detected - enabling tougher encoders and source-IP "
             "spoofing headers to improve payload survival."
         )
     if ins.caching:
-        ins.notes.append("Response caching in play — vary payloads to avoid "
+        ins.notes.append("Response caching in play - vary payloads to avoid "
                          "cached negatives.")
     return ins

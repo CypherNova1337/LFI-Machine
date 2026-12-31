@@ -4,7 +4,7 @@ PHP wrapper techniques.
 PHP stream wrappers turn a plain file-read primitive into much more:
 
 * ``php://filter`` with a base64 encoder reads *source code* that would
-  otherwise be executed — the classic way to exfiltrate ``config.php`` and
+  otherwise be executed - the classic way to exfiltrate ``config.php`` and
   hunt for credentials.
 * ``data://``, ``php://input`` and ``expect://`` can turn inclusion into
   remote code execution when ``allow_url_include`` (or ``expect``) is enabled.
@@ -90,7 +90,7 @@ class WrapperSourceTechnique(Technique):
             creds = self._sniff_secrets(decoded)
             yield Finding(
                 technique=self.name,
-                title=f"PHP source disclosure — {target}",
+                title=f"PHP source disclosure - {target}",
                 severity=Severity.HIGH if not creds else Severity.CRITICAL,
                 confidence=0.9,
                 url=resp.url or ctx.point.url,

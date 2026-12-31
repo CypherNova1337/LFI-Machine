@@ -4,7 +4,7 @@ Lightweight target fingerprinting.
 Before fuzzing, LFI-Machine probes the target once to guess the operating
 system and server-side technology. This lets it pick the right probe files
 (``/etc/passwd`` vs ``win.ini``), decide whether PHP wrapper techniques are
-worth trying, and tailor log-poisoning paths — so the scan is fast and quiet
+worth trying, and tailor log-poisoning paths - so the scan is fast and quiet
 rather than a blind payload flood.
 """
 from __future__ import annotations
@@ -107,7 +107,7 @@ def run(client: HttpClient, point: InjectionPoint, url: str) -> Fingerprint:
     # Default assumption: internet-facing web apps are overwhelmingly Linux.
     if fp.os is None:
         fp.os = "linux"
-        fp.notes.append("OS unknown — defaulting to linux probes")
+        fp.notes.append("OS unknown - defaulting to linux probes")
     else:
         fp.confidence += 0.3
     fp.confidence = min(fp.confidence, 1.0)

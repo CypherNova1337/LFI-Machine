@@ -24,7 +24,7 @@ def _sev_label(sev: Severity) -> str:
 def render(report: ScanReport, stream: TextIO = sys.stdout) -> None:
     w = stream.write
     w("\n" + colors.bold("═" * 68) + "\n")
-    w(colors.bold(f" Scan report — {report.target}") + "\n")
+    w(colors.bold(f" Scan report - {report.target}") + "\n")
     w(colors.bold("═" * 68) + "\n")
 
     if report.fingerprint:
@@ -50,7 +50,7 @@ def render(report: ScanReport, stream: TextIO = sys.stdout) -> None:
 
     verdict = (colors.red("VULNERABLE") if report.vulnerable
                else colors.yellow("SUSPICIOUS"))
-    w(f" Verdict        : {verdict} — {len(actionable)} finding(s)\n\n")
+    w(f" Verdict        : {verdict} - {len(actionable)} finding(s)\n\n")
 
     for i, f in enumerate(actionable, 1):
         _render_finding(w, i, f)
@@ -58,7 +58,7 @@ def render(report: ScanReport, stream: TextIO = sys.stdout) -> None:
     if notes:
         w(colors.grey(" Informational:") + "\n")
         for f in notes:
-            w(f"   {_sev_label(f.severity)} {f.title} — {colors.grey(f.evidence[:80])}\n")
+            w(f"   {_sev_label(f.severity)} {f.title} - {colors.grey(f.evidence[:80])}\n")
         w("\n")
 
     w(colors.grey("─" * 68) + "\n")

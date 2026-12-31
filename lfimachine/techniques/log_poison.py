@@ -5,9 +5,9 @@ When inclusion is confirmed but PHP wrappers are unavailable, code execution is
 often still reachable by writing attacker-controlled PHP into a file the target
 will later include:
 
-* **Access-log poisoning** — the ``User-Agent`` (or request line) is written to
+* **Access-log poisoning** - the ``User-Agent`` (or request line) is written to
   the web-server access log; including that log then executes the injected PHP.
-* **/proc/self/environ** — on some stacks the request environment (including a
+* **/proc/self/environ** - on some stacks the request environment (including a
   poisoned ``User-Agent``) is reachable and executed when included.
 
 Both techniques reuse the exact traversal prefix already confirmed by the
@@ -58,7 +58,7 @@ class LogPoisonTechnique(Technique):
             return
 
         marker = "LPX" + secrets.token_hex(4)
-        # A minimal, marked probe. `echo` only — no real command is run.
+        # A minimal, marked probe. `echo` only - no real command is run.
         poison = f"<?php echo '{marker}';?>"
 
         # Step 1: write the poison into the log via the User-Agent header.

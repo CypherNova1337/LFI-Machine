@@ -1,7 +1,7 @@
 """
 Curated target files and a canary probe used for detection and post-exploit
 harvesting. Kept intentionally tight and high-signal rather than a giant fuzz
-list — the engine reasons about depth and wrappers instead of brute force.
+list - the engine reasons about depth and wrappers instead of brute force.
 """
 from __future__ import annotations
 

@@ -2,7 +2,7 @@
 Header-based Local File Inclusion.
 
 Some applications build a filesystem path (or an internal route) from a request
-header — an ``X-Original-URL``/``X-Rewrite-URL`` override, a ``Referer`` used as
+header - an ``X-Original-URL``/``X-Rewrite-URL`` override, a ``Referer`` used as
 a template name, or a proxy path header. This technique replays the traversal
 probe through those headers and confirms disclosure with the same structural
 detector used for query parameters. It is bounded (one probe file, shallow
