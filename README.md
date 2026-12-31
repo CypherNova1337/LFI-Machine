@@ -1,59 +1,48 @@
 # LFI-Machine
 
-Finds file-inclusion bugs by reasoning about the target, not by spraying `../../etc/passwd`.
+An LFI scanner that actually looks at the target instead of just spraying `../../etc/passwd` at it.
 
 ![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 ![python](https://img.shields.io/badge/python-3.8%2B-3776AB?style=flat-square)
 
 ## The short version
 
-A page loads content based on something you control:
+You've got a page that loads something based on a parameter, like
+`/view?page=about`. If the code passes that straight to the filesystem, you
+can point it at other files: configs, creds, logs. Depending on what you can
+reach that's anything from a leak to code execution.
 
-```
-https://site.example/view?page=about
-```
+Most LFI tools send a list of `../../../etc/passwd` variants and grep for
+`root:`. That misses a lot. The depth is wrong, a WAF eats the payload, the
+box is Windows, or the file comes back base64'd through a PHP wrapper and
+never has `root:` in it at all.
 
-If the code hands that value to the filesystem without checking it, `page` can
-be pointed somewhere else, a config file, a credentials file, a log. That's
-Local File Inclusion, and it ranges from an information leak to full code
-execution depending on what you can reach.
+So LFI-Machine tries to work it out instead. It fingerprints the stack so it
+knows which files are worth asking for, learns what normal and error pages
+look like on that target, figures out the traversal depth, and tries
+encodings until one gets through. A hit is confirmed by the shape of what
+came back (a passwd file has a shape) and not just a string match.
 
-Most LFI tools work one way: send a list of `../../../etc/passwd` variations,
-grep the response for `root:`. That misses almost everything real. The traversal
-depth is wrong, a WAF eats the payload, the target is Windows, or the file is
-returned base64-encoded through a PHP wrapper and never contains the string
-your grepping for.
-
-LFI-Machine works the problem instead. It fingerprints the stack to know which
-files are worth asking for, learns what a normal response and an error look like
-so it can tell them apart, adjusts traversal depth rather than guessing, and
-tries encodings until one survives the filter. It confirms a hit by recognising
-the *structure* of what came back (a passwd file has a shape) instead of
-matching a substring.
-
-Once inclusion is confirmed it can go further: pull source code through PHP
-wrappers, and attempt code execution via `data://` / `php://input` wrappers,
-session poisoning, or log poisoning.
+Once it has inclusion it can keep going: pull PHP source through wrappers,
+try `data://` and `php://input`, session poisoning or log poisoning.
 
 ## What's different
 
-- Confirms by structure, not substring, so base64 and encoded responses
-  still register.
-- **Adapts depth and encoding** rather than firing a fixed payload list.
-- **Reads the perimeter.** It analyses response headers to identify the WAF/CDN
-  and stack, then adapts: broader encodings and source-IP headers when a filter
-  is in the way.
-- **Shows its work.** A live status line tells you what it's trying right now:
-  technique, file, request count and rate - so a run is never a silent wait.
-- **Knows the difference between error and empty**, having learned the target's
-  normal behaviour first.
-- Escalates - source theft and RCE attempts reuse the exact payload that
-  already worked.
-- **Tests cookies and headers too**, not only query parameters - including
-  path-override headers like `X-Original-URL` with `--auto-headers`.
-- **Finds the parameters for you.** Point it at a bare URL with `--crawl` and it
-  mines injectable parameters from the page's links and forms (add
-  `--mine-params` to also try common inclusion parameter names).
+- Confirms by structure, not substring, so encoded responses still count.
+- Works out depth and encoding as it goes instead of firing a fixed list.
+- Reads the response headers to spot the WAF/CDN and the stack, and changes
+  what it sends when something's filtering.
+- Shows what it's doing live (technique, file, request count, rate) so a
+  long run isn't just a blank screen.
+- Knows the difference between an error and an empty page, since it learned
+  the target first.
+- When it escalates it reuses the payload that already worked.
+- Tests cookies and headers too, including path override headers like
+  `X-Original-URL` with `--auto-headers`.
+- Can find the parameters for you: `--crawl` pulls them from links and
+  forms, `--mine-params` adds common inclusion names.
+- Handles includes that add `.php` on the end themselves, where
+  `php://filter` still works but `/etc/passwd` never will.
 
 ## Install
 
