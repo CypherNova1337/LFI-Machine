@@ -7,7 +7,7 @@ baseline model of the application's behaviour for each injection point by
 sending benign and deliberately-invalid values, then measures every candidate
 response against that model. A candidate is only interesting if it differs from
 the baseline in a way a real inclusion would (new content, different length
-band, disappearance of an error string) — not merely because our payload is
+band, disappearance of an error string) - not merely because our payload is
 echoed back.
 """
 from __future__ import annotations

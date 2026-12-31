@@ -84,7 +84,7 @@ class HarvestTechnique(Technique):
                      + (f" -> {saved}" if saved else ""))
             yield Finding(
                 technique=self.name,
-                title=f"Sensitive file recovered — {target}",
+                title=f"Sensitive file recovered - {target}",
                 severity=sev,
                 confidence=0.75,
                 url=resp.url or ctx.point.url,

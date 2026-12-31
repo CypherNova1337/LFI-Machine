@@ -123,7 +123,7 @@ class TraversalTechnique(Technique):
                 return None
             return Finding(
                 technique=self.name,
-                title=f"Local File Inclusion — {target_file} disclosed",
+                title=f"Local File Inclusion - {target_file} disclosed",
                 severity=Severity.HIGH,
                 confidence=det.confidence,
                 url=resp.url or ctx.point.url,
@@ -143,7 +143,7 @@ class TraversalTechnique(Technique):
         def should_prune() -> bool:
             # After a high-signal preflight, a parameter whose responses are all
             # the app's error page (and near-uniform in size) is very unlikely to
-            # be exploitable — stop rather than exhaust the budget.
+            # be exploitable - stop rather than exhaust the budget.
             if ctx.aggressive or ctx.max_attempts:
                 return False  # operator asked for exhaustive effort
             with stats_lock:
@@ -200,6 +200,6 @@ class TraversalTechnique(Technique):
         ctx.os_confirmed = finding.os_guess or ctx.os_confirmed
         log.good(
             f"LFI confirmed via {self.name}: {ctx.point.describe()} -> "
-            f"{finding.title.split('— ')[-1]} "
+            f"{finding.title.split(' - ')[-1]} "
             f"(encoder={finding.encoder}, conf={finding.confidence})"
         )

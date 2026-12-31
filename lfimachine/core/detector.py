@@ -89,7 +89,7 @@ def analyse(
         # /etc/passwd style structural regexes are hard to forge via reflection,
         # so keep meaningful confidence but flag it.
         conf *= 0.6
-        reason = "content signature matched (input is reflected — verify)"
+        reason = "content signature matched (input is reflected - verify)"
 
     if baseline and baseline.looks_like_error(resp) and novelty < 0.2:
         conf *= 0.5

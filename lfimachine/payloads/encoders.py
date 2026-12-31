@@ -20,7 +20,7 @@ def _double_url(text: str) -> str:
 
 
 def _url_slashes_only(text: str) -> str:
-    # Encode only path separators and dots — enough to defeat naive "../" regexes.
+    # Encode only path separators and dots - enough to defeat naive "../" regexes.
     return (
         text.replace(".", "%2e")
         .replace("/", "%2f")

@@ -44,7 +44,7 @@ BANNER = r"""
  | |___|  _|  | |  | |  | | (_| | (__| | | | | | | |  __/
  |_____|_|   |___| |_|  |_|\__,_|\___|_| |_|_|_| |_|\___|
         intelligent local file inclusion engine  v{ver}
-                                        — VoidSec-Hub
+                                        - VoidSec-Hub
 """.rstrip()
 
 
@@ -61,7 +61,7 @@ def _parse_headers(items: Optional[List[str]]) -> Dict[str, str]:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="lfimachine",
-        description="LFI-Machine — intelligent Local File Inclusion discovery "
+        description="LFI-Machine - intelligent Local File Inclusion discovery "
                     "and exploitation engine.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Use only against systems you are authorised to test.",

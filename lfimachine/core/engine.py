@@ -8,7 +8,7 @@ The engine ties everything together:
    source-IP spoofing headers).
 3. For each injection point, build a behavioural baseline.
 4. Run detection techniques (traversal, wrappers, header injection) to confirm
-   inclusion — the payload sweep for a point runs concurrently across the worker
+   inclusion - the payload sweep for a point runs concurrently across the worker
    pool so a single URL is fast.
 5. If confirmed and escalation is enabled, run RCE and harvesting techniques,
    reusing the exact working traversal/encoder discovered during detection.
@@ -168,11 +168,11 @@ class Engine:
         if insights.server:
             bits.append(f"server: {insights.server}")
         if bits:
-            self.log.info("Headers — " + ", ".join(bits))
+            self.log.info("Headers - " + ", ".join(bits))
 
         if self.config.adapt and insights.waf_present:
             # Broaden the ENCODER set (not the payload space) and blend in
-            # source-IP headers to survive filters — without exploding request
+            # source-IP headers to survive filters - without exploding request
             # volume the way full --aggressive does.
             if not self.config.encoders:
                 self.config.encoders = enc.default_encoder_order(aggressive=True)
@@ -187,7 +187,7 @@ class Engine:
         if insights.waf or insights.cdn:
             out.append(Finding(
                 technique="header-analysis",
-                title=f"Perimeter detected — {insights.waf or insights.cdn}",
+                title=f"Perimeter detected - {insights.waf or insights.cdn}",
                 severity=Severity.INFO,
                 confidence=0.6,
                 url=url, parameter="<headers>",
